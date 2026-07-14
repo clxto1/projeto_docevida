@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doce Vida - Doces e Salgados</title>
+    <!-- Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons para ícones modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Ativa o suporte para modo escuro via classe CSS
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        },
+                        amberCustom: '#f59e0b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados adicionais para barra de rolagem e efeitos visuais */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fda4af;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f43f5e;
+        }
+    </style>
+    <script>
+        // Inicialização rápida do tema para evitar Flash of Unstyled Content (FOUC)
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-[#faf5f5] dark:bg-gray-950 text-gray-800 dark:text-gray-100 font-sans min-h-screen flex flex-col justify-between overflow-x-hidden transition-colors duration-300">
+
+    <!-- CABEÇALHO / NAVEGAÇÃO -->
+    <header class="bg-white/95 dark:bg-gray-900/95 backdrop-blur shadow-sm sticky top-0 z-40 transition-all duration-300 border-b dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logótipo à esquerda -->
+                <div class="flex items-center gap-2 flex-1 md:flex-initial">
+                    <div class="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center text-white text-xl shadow-md shadow-primary-300">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-primary-600 to-amber-500 bg-clip-text text-transparent">Doce Vida</span>
+                </div>
+
+                <!-- Título Centralizado (Desktop) / Identidade da Marca -->
+                <div class="hidden md:flex items-center justify-center flex-1">
+                    <h1 class="text-2xl font-extrabold text-gray-800 dark:text-gray-100 tracking-wide text-center">
+                        <span class="text-primary-600">Sabor</span> que transforma o seu dia!
+                    </h1>
+                </div>
+
+                <!-- Menu de Navegação & Carrinho de Compras -->
+                <div class="flex items-center gap-4">
+                    <!-- Botão Alternador Modo Claro / Escuro -->
+                    <button onclick="toggleTheme()" class="p-2.5 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 focus:outline-none" aria-label="Mudar Tema">
+                        <i id="theme-icon" class="fa-solid fa-moon text-2xl"></i>
+                    </button>
+
+                    <!-- Botão do Carrinho -->
+                    <button onclick="toggleCart()" class="relative p-2.5 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 focus:outline-none" aria-label="Ver Carrinho">
+                        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                        <span id="cart-badge" class="absolute top-1 right-1 bg-amber-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+                    </button>
+
+                    <!-- Menu Hambúrguer (Telemóvel / Mobile) -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-primary-600 focus:outline-none" aria-label="Abrir Menu">
+                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+
+                    <!-- Itens de Navegação para Desktop -->
+                    <nav class="hidden md:flex items-center gap-6 font-medium text-gray-600 dark:text-gray-300">
+                        <a href="#produtos" class="hover:text-primary-600 transition-colors">Produtos</a>
+                        <a href="#sobre" class="hover:text-primary-600 transition-colors">Sobre Nós</a>
+                        <a href="#contato" class="hover:text-primary-600 transition-colors">Contacto</a>
+                        <a href="#produtos" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-md shadow-primary-200 transition-all transform hover:-translate-y-0.5">Peça Agora</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 transition-all duration-300 ease-in-out">
+            <div class="px-4 pt-2 pb-4 space-y-2 font-medium">
+                <a href="#produtos" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-gray-850 hover:text-primary-600 transition-all">Nossos Produtos</a>
+                <a href="#sobre" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-gray-850 hover:text-primary-600 transition-all">Nossa História</a>
+                <a href="#contato" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-gray-850 hover:text-primary-600 transition-all">Fale Connosco</a>
+                <button onclick="openChatWithOption(1); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-lg text-primary-600 font-semibold hover:bg-primary-50 dark:hover:bg-gray-850 transition-all">
+                    <i class="fa-solid fa-comments mr-2"></i>Chame o Assistente
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECÇÃO HERO -->
+    <section class="relative bg-gradient-to-b from-rose-50 to-[#faf5f5] dark:from-gray-900 dark:to-gray-950 py-16 md:py-24 overflow-hidden transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="text-left space-y-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-100 dark:bg-primary-950/50 text-primary-700 dark:text-primary-400 text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-sparkles"></i> Produção Diária & Artesanal
+                    </span>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight">
+                        Doçura e sabor na medida <span class="text-primary-600 relative inline-block">perfeita!<span class="absolute left-0 bottom-1 w-full h-2 bg-amber-200 dark:bg-amber-800/40 -z-10 rounded"></span></span>
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-lg leading-relaxed">
+                        Os docinhos mais finos e os salgados mais estaladiços e recheados da região. Tudo preparado com ingredientes selecionados para deixar a sua vida muito mais gostosa!
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#produtos" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-primary-200 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i> Ver Cardápio
+                        </a>
+                        <a href="#sobre" class="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-250 font-bold px-8 py-4 rounded-full shadow-sm transition-all transform hover:-translate-y-1">
+                            Conhecer Doce Vida
+                        </a>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <!-- Banner Visual combinando Doces & Salgados -->
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full overflow-hidden bg-gradient-to-tr from-primary-200 to-amber-200 dark:from-primary-900/50 dark:to-amber-900/50 border-8 border-white dark:border-gray-800 shadow-2xl flex items-center justify-center">
+                        <div class="text-8xl animate-bounce duration-1000">🧁</div>
+                        <div class="absolute top-10 left-10 text-5xl">🥟</div>
+                        <div class="absolute bottom-12 right-12 text-6xl">🍩</div>
+                        <div class="absolute top-1/2 right-4 text-5xl">🍗</div>
+                    </div>
+                    <!-- Balão de Cupão Flutuante -->
+                    <div class="absolute bottom-4 left-4 bg-white dark:bg-gray-850 p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-pink-100 dark:border-gray-800 animate-pulse">
+                        <div class="p-2.5 bg-amber-100 dark:bg-amber-950 rounded-xl text-amber-600 dark:text-amber-400 text-xl">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold">Ganhe Desconto</p>
+                            <p class="text-sm font-bold text-gray-800 dark:text-gray-200">Use o chat e fale connosco!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO DE PRODUTOS -->
+    <main id="produtos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">Nosso Cardápio Especial</h2>
+            <div class="h-1.5 w-24 bg-gradient-to-r from-primary-500 to-amber-500 mx-auto rounded-full mb-6"></div>
+            <p class="text-gray-600 dark:text-gray-450">Explore as nossas deliciosas opções preparadas no dia com muito amor e carinho.</p>
+        </div>
+
+        <!-- Abas de Filtro Rápido -->
+        <div class="flex justify-center gap-4 mb-12">
+            <button onclick="filterCategory('todos')" id="btn-cat-todos" class="category-btn active px-6 py-2.5 rounded-full font-semibold text-sm transition-all bg-primary-600 text-white shadow-md shadow-primary-200">
+                Todos
+            </button>
+            <button onclick="filterCategory('salgado')" id="btn-cat-salgados" class="category-btn px-6 py-2.5 rounded-full font-semibold text-sm transition-all bg-white dark:bg-gray-850 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-primary-400">
+                Salgados 🥟
+            </button>
+            <button onclick="filterCategory('doce')" id="btn-cat-doces" class="category-btn px-6 py-2.5 rounded-full font-semibold text-sm transition-all bg-white dark:bg-gray-850 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-primary-400">
+                Doces 🧁
+            </button>
+        </div>
+
+        <!-- Grade de Produtos (8 Cards carregados dinamicamente) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+            <!-- Os cards são injetados de forma dinâmica pelo JavaScript -->
+        </div>
+    </main>
+
+    <!-- HISTÓRIA / SOBRE NÓS -->
+    <section id="sobre" class="bg-white dark:bg-gray-900 py-16 border-t border-b border-rose-100 dark:border-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="w-full h-80 bg-gradient-to-br from-pink-100 to-amber-100 dark:from-gray-800 dark:to-gray-750 rounded-3xl overflow-hidden shadow-lg flex items-center justify-center text-9xl">
+                        👩‍🍳🍳
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-extrabold text-gray-900 dark:text-white">Sobre a Doce Vida</h3>
+                    <p class="text-gray-600 dark:text-gray-350 leading-relaxed">
+                        Nascemos do sonho de levar felicidade através de sabores inconfundíveis. Cada salgado frito ou assado é recheado com generosidade, e cada doce traz a alquimia perfeita entre ingredientes nobres.
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-350 leading-relaxed">
+                        Seja para uma festa de aniversário, reunião corporativa, lanche de tarde ou apenas para adoçar um momento especial do dia, a Doce Vida está de braços abertos para servir com excelência.
+                    </p>
+                    <div class="flex gap-6 pt-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-950 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xl font-bold">100%</span>
+                            <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">Artesanal</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-truck-fast"></i></span>
+                            <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">Entrega Rápida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO BANNER DE DESTAQUE / CUPÃO -->
+    <section class="bg-gradient-to-r from-primary-600 to-rose-500 py-12 text-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <h3 class="text-2xl md:text-3xl font-black mb-2">🎈 FAÇA O SEU PEDIDO DE FORMA RÁPIDA!</h3>
+            <p class="text-rose-100 mb-6">Monte o seu carrinho, finalize e o pedido será gerado pronto para envio no nosso WhatsApp!</p>
+            <div class="inline-flex bg-white/20 backdrop-blur rounded-full px-6 py-2 text-sm font-bold tracking-widest border border-white/25">
+                CUPÃO: VIDA30 (Ative na saída para garantir 30% OFF!)
+            </div>
+        </div>
+        <div class="absolute -right-10 -bottom-10 text-9xl opacity-10 select-none">🍬</div>
+    </section>
+
+    <!-- RODAPÉ (FOOTER) -->
+    <footer id="contato" class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t border-gray-800 dark:border-gray-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Informações sobre a Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white text-md">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Doce Vida</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Levando doçuras e os melhores salgados para alegrar a sua rotina com qualidade incomparável.
+                    </p>
+                </div>
+
+                <!-- Ligações Rápidas -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4 uppercase tracking-wider">Ligações Rápidas</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#produtos" class="hover:text-primary-400 transition-colors">Produtos</a></li>
+                        <li><a href="#sobre" class="hover:text-primary-400 transition-colors">Sobre Nós</a></li>
+                        <li><a href="#contato" class="hover:text-primary-400 transition-colors">Fale Connosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Atendimento -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4 uppercase tracking-wider">Atendimento</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><i class="fa-solid fa-clock text-primary-500 mr-2"></i> Seg a Sáb: 09h às 19h</li>
+                        <li><i class="fa-solid fa-location-dot text-primary-500 mr-2"></i> Av. Paulista, 1000 - SP</li>
+                        <li><i class="fa-solid fa-phone text-primary-500 mr-2"></i> (11) 99999-9999</li>
+                    </ul>
+                </div>
+
+                <!-- Redes Sociais Solicitadas -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4 uppercase tracking-wider">Siga nossas Redes</h4>
+                    <div class="flex items-center gap-4">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 bg-gray-800 hover:bg-primary-600 rounded-full flex items-center justify-center text-lg text-gray-300 hover:text-white transition-all duration-300 shadow-md" aria-label="Visitar Facebook Doce Vida">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 bg-gray-800 hover:bg-primary-600 rounded-full flex items-center justify-center text-lg text-gray-300 hover:text-white transition-all duration-300 shadow-md" aria-label="Visitar TikTok Doce Vida">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 bg-gray-800 hover:bg-primary-600 rounded-full flex items-center justify-center text-lg text-gray-300 hover:text-white transition-all duration-300 shadow-md" aria-label="Visitar Instagram Doce Vida">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 Doce Vida. Todos os direitos reservados. Desenvolvido com carinho.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- MODAL CARRINHO DE COMPRAS (SIDEBAR DESLIZANTE) -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 overflow-hidden hidden transition-all duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300" onclick="toggleCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white dark:bg-gray-900 shadow-2xl flex flex-col h-full transform transition-transform duration-300 translate-x-full" id="cart-panel">
+                
+                <!-- Cabeçalho do Carrinho -->
+                <div class="p-6 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between bg-primary-50 dark:bg-gray-800">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-xl text-primary-600"></i>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Seu Carrinho</h3>
+                    </div>
+                    <button onclick="toggleCart()" class="p-2 text-gray-400 hover:text-gray-600 rounded-full transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Lista de Itens do Carrinho -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-4" id="cart-items-container">
+                    <!-- Gerado de forma dinâmica -->
+                </div>
+
+                <!-- Rodapé do Carrinho com Cálculos e Finalização -->
+                <div class="p-6 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 space-y-4">
+                    <!-- Resumo Cupão de Desconto de Saída -->
+                    <div id="cart-discount-badge" class="hidden flex items-center justify-between bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-xs font-bold p-3 rounded-lg border border-emerald-100 dark:border-emerald-900">
+                        <span>Desconto 30% Ativado (Cupão de Saída)</span>
+                        <span id="discount-val">- R$ 0,00</span>
+                    </div>
+
+                    <div class="flex items-center justify-between text-base font-medium text-gray-900 dark:text-gray-200">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal" class="font-bold">R$ 0,00</span>
+                    </div>
+                    <div id="final-total-row" class="hidden flex items-center justify-between text-lg font-extrabold text-primary-600 dark:text-primary-400">
+                        <span>Total com Desconto:</span>
+                        <span id="cart-total-price">R$ 0,00</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-100 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Finalizar via WhatsApp
+                        </button>
+                        <button onclick="clearCart()" class="w-full text-center text-sm font-semibold text-gray-500 hover:text-primary-600 transition-colors py-2">
+                            Limpar Carrinho
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL DE SAÍDA (PROMOÇÃO DE INTENÇÃO DE SAÍDA - 30% OFF) -->
+    <div id="exit-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm hidden transition-opacity duration-300">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 relative" id="exit-modal-content">
+            <!-- Banner da Oferta -->
+            <div class="bg-gradient-to-br from-primary-500 to-amber-500 p-8 text-white text-center relative">
+                <button onclick="closeExitModal()" class="absolute top-4 right-4 text-white/80 hover:text-white bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="text-6xl mb-3">😱</div>
+                <h3 class="text-3xl font-black tracking-tight leading-none mb-2">ESPERE! NÃO VÁ EMBORA!</h3>
+                <p class="text-pink-100 text-sm">Vimos que você gostou dos nossos produtos e preparamos algo único:</p>
+            </div>
+            
+            <div class="p-8 text-center space-y-6">
+                <div class="space-y-2">
+                    <p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider">Cupão Especial Exclusivo</p>
+                    <div class="text-5xl font-extrabold text-primary-600 dark:text-primary-400 leading-none">30% OFF</div>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm">Garanta agora 30% de desconto no total da sua compra!</p>
+                </div>
+
+                <div class="bg-amber-50 dark:bg-amber-950/30 border-2 border-dashed border-amber-300 dark:border-amber-800 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-amber-600 dark:text-amber-400 font-bold uppercase">CÓDIGO</span>
+                        <p class="text-xl font-mono font-extrabold text-gray-800 dark:text-white tracking-wider">DOCEVIDA30</p>
+                    </div>
+                    <button onclick="applyExitDiscount()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg text-sm shadow transition-all">
+                        Ativar Desconto
+                    </button>
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="applyExitDiscount()" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md">
+                        Aproveitar Desconto
+                    </button>
+                    <button onclick="closeExitModal()" class="flex-1 bg-gray-100 dark:bg-gray-750 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-200 font-bold py-3.5 rounded-xl transition-all">
+                        Não, obrigado
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CHATBOT INTERATIVO INTELIGENTE -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
+        <!-- Janela de Conversação do Chat -->
+        <div id="chat-window" class="hidden w-80 sm:w-96 h-[480px] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-800 flex-col overflow-hidden mb-4 transition-all duration-300 scale-95 origin-bottom-right">
+            <!-- Cabeçalho do Chatbot -->
+            <div class="bg-gradient-to-r from-primary-600 to-amber-500 p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-lg relative">
+                        🤖
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">Doce Vida Virtual</p>
+                        <p class="text-xs text-pink-100 flex items-center gap-1">
+                            <span class="inline-block w-1.5 h-1.5 bg-emerald-300 rounded-full animate-ping"></span> Online agora
+                        </p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/80 hover:text-white p-1">
+                    <i class="fa-solid fa-minus text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Corpo de Mensagens do Chat -->
+            <div id="chat-body" class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50 dark:bg-gray-950 text-sm">
+                <!-- Mensagens iniciais dinâmicas -->
+            </div>
+
+            <!-- Formulário de Entrada do Usuário -->
+            <form id="chat-input-form" onsubmit="handleChatSubmit(event)" class="p-3 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 flex gap-2">
+                <input type="text" id="chat-user-input" placeholder="Digite sua resposta aqui..." required class="flex-1 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all text-gray-800 dark:text-gray-100">
+                <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white w-10 h-10 rounded-xl flex items-center justify-center transition-all shrink-0">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Botão Principal de Ativação do Chatbot -->
+        <button onclick="toggleChat()" class="bg-primary-600 hover:bg-primary-700 text-white w-14 h-14 rounded-full shadow-xl shadow-primary-300 flex items-center justify-center text-2xl transition-all transform hover:scale-110 active:scale-95 relative" aria-label="Abrir Assistente Virtual">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span id="chat-pulse" class="absolute -top-1 -right-1 w-5 h-5 bg-amber-500 rounded-full flex items-center justify-center text-[10px] font-bold text-white animate-pulse">!</span>
+        </button>
+    </div>
+
+
+    <!-- WIDGET INTEGRADO VLIBRAS (ACESSIBILIDADE) -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS CORE: COMPORTAMENTO, SESSÕES, CHATBOT E CARRINHO -->
+    <!-- Carregador oficial do plugin VLibras -->
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <script>
+        // Dados dos 8 Produtos (4 Salgados, 4 Doces) com Fotos Reais (Unsplash)
+        const products = [
+            {
+                id: 1,
+                name: "Coxinha com Catupiry",
+                category: "salgado",
+                price: 6.50,
+                desc: "Clássica coxinha de frango desfiado com requeijão Catupiry, super estaladiça.",
+                image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=500&q=80",
+                emoji: "🍗"
+            },
+            {
+                id: 2,
+                name: "Bolinha de Queijo",
+                category: "salgado",
+                price: 5.00,
+                desc: "Massa super macia com recheio de mozarela derretida e toque de orégãos.",
+                image: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=500&q=80",
+                emoji: "🧀"
+            },
+            {
+                id: 3,
+                name: "Pastel Assado de Carne",
+                category: "salgado",
+                price: 7.00,
+                desc: "Massa folhada leve com recheio de carne de vaca temperada artesanalmente.",
+                image: "https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=500&q=80",
+                emoji: "🥟"
+            },
+            {
+                id: 4,
+                name: "Empada de Palmito",
+                category: "salgado",
+                price: 5.50,
+                desc: "Aquela massa que derrete na boca com recheio cremoso de palmito selecionado.",
+                image: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=500&q=80",
+                emoji: "🥧"
+            },
+            {
+                id: 5,
+                name: "Brigadeiro Gourmet",
+                category: "doce",
+                price: 4.50,
+                desc: "Feito com chocolate belga, granulado macio e muito amor envolvido.",
+                image: "https://images.unsplash.com/photo-1548907040-4d42b52125bf?auto=format&fit=crop&w=500&q=80",
+                emoji: "🍫"
+            },
+            {
+                id: 6,
+                name: "Coxinha de Morango",
+                category: "doce",
+                price: 6.00,
+                desc: "Morango inteiro fresco envolvido em brigadeiro cremoso de chocolate.",
+                image: "https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=500&q=80",
+                emoji: "🍓"
+            },
+            {
+                id: 7,
+                name: "Fatia de Red Velvet",
+                category: "doce",
+                price: 12.00,
+                desc: "Massa aveludada com recheio leve e aerado à base de cream cheese.",
+                image: "https://images.unsplash.com/photo-1616260828576-95bc52aa8978?auto=format&fit=crop&w=500&q=80",
+                emoji: "🍰"
+            },
+            {
+                id: 8,
+                name: "Pudim de Leite Condensado",
+                category: "doce",
+                price: 8.00,
+                desc: "Clássico pudim super cremoso com calda de caramelo brilhante e sem buraquinhos.",
+                image: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=500&q=80",
+                emoji: "🍮"
+            }
+        ];
+
+        // Estado do Aplicativo / Carrinho
+        let cart = {};
+        let exitModalShown = false;
+        let isDiscountApplied = false;
+
+        // Inicia a renderização dos produtos na tela utilizando imagens reais
+        function renderProducts(filter = 'todos') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'todos' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const qty = cart[p.id] ? cart[p.id].qty : 0;
+                const card = `
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:border-pink-100 dark:hover:border-primary-500 transition-all duration-300 flex flex-col justify-between group h-full">
+                        <div>
+                            <!-- Imagem Real com Fallback Automático caso o link quebre -->
+                            <div class="h-48 bg-gradient-to-br from-pink-50 to-amber-50 dark:from-gray-700 dark:to-gray-750 flex items-center justify-center select-none relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+                                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/fecdd3/e11d48?text=${encodeURIComponent(p.name)}'">
+                                <span class="absolute top-3 right-3 bg-white/80 dark:bg-gray-800/90 backdrop-blur px-2.5 py-1 rounded-full text-xs font-bold text-gray-700 dark:text-gray-300 capitalize shadow-xs">
+                                    ${p.category}
+                                </span>
+                            </div>
+                            
+                            <!-- Detalhes do produto -->
+                            <div class="p-5 space-y-2">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-primary-600 transition-colors">${p.name}</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-450 leading-relaxed">${p.desc}</p>
+                            </div>
+                        </div>
+
+                        <!-- Rodapé do Card: Preços e Controlo de Quantidade -->
+                        <div class="p-5 pt-0">
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-xl font-extrabold text-gray-900 dark:text-white">R$ ${p.price.toFixed(2).replace('.', ',')}</span>
+                                
+                                <!-- Seletor de Quantidades -->
+                                <div class="flex items-center bg-gray-100 dark:bg-gray-700 rounded-full px-1.5 py-1 select-none">
+                                    <button onclick="decrementQty(${p.id})" class="w-7 h-7 bg-white dark:bg-gray-600 hover:bg-primary-50 dark:hover:bg-gray-500 rounded-full flex items-center justify-center text-xs text-gray-600 dark:text-gray-200 hover:text-primary-600 font-bold shadow-xs transition-colors" aria-label="Remover um item">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+                                    <span id="qty-${p.id}" class="w-8 text-center text-sm font-bold text-gray-800 dark:text-gray-100">${qty}</span>
+                                    <button onclick="incrementQty(${p.id})" class="w-7 h-7 bg-white dark:bg-gray-600 hover:bg-primary-50 dark:hover:bg-gray-500 rounded-full flex items-center justify-center text-xs text-gray-600 dark:text-gray-200 hover:text-primary-600 font-bold shadow-xs transition-colors" aria-label="Adicionar um item">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // Sistema de Filtro de Categorias por Abas
+        function filterCategory(cat) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-primary-600', 'text-white', 'shadow-md', 'shadow-primary-200');
+                btn.classList.add('bg-white', 'dark:bg-gray-850', 'text-gray-600', 'dark:text-gray-300', 'border-gray-200', 'dark:border-gray-700');
+            });
+
+            if (cat === 'todos') {
+                const b = document.getElementById('btn-cat-todos');
+                b.classList.add('active', 'bg-primary-600', 'text-white', 'shadow-md', 'shadow-primary-200');
+            } else if (cat === 'salgado') {
+                const b = document.getElementById('btn-cat-salgados');
+                b.classList.add('active', 'bg-primary-600', 'text-white', 'shadow-md', 'shadow-primary-200');
+            } else if (cat === 'doce') {
+                const b = document.getElementById('btn-cat-doces');
+                b.classList.add('active', 'bg-primary-600', 'text-white', 'shadow-md', 'shadow-primary-200');
+            }
+
+            renderProducts(cat);
+        }
+
+        // Incrementar Quantidade de itens
+        function incrementQty(id) {
+            const prod = products.find(p => p.id === id);
+            if (!cart[id]) {
+                cart[id] = { ...prod, qty: 0 };
+            }
+            cart[id].qty += 1;
+            updateProductUI(id);
+            updateCart();
+        }
+
+        // Decrementar Quantidade de itens
+        function decrementQty(id) {
+            if (cart[id]) {
+                cart[id].qty -= 1;
+                if (cart[id].qty <= 0) {
+                    delete cart[id];
+                }
+                updateProductUI(id);
+                updateCart();
+            }
+        }
+
+        // Atualizar Número de Quantidade do Card Específico
+        function updateProductUI(id) {
+            const qtyElement = document.getElementById(`qty-${id}`);
+            if (qtyElement) {
+                qtyElement.innerText = cart[id] ? cart[id].qty : 0;
+            }
+        }
+
+        // Atualização e Lógica Global do Carrinho de Compras (Mostrando fotos em miniatura)
+        function updateCart() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            
+            let totalItems = 0;
+            let subtotal = 0;
+
+            Object.values(cart).forEach(item => {
+                totalItems += item.qty;
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+
+                container.innerHTML += `
+                    <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover" onerror="this.src='https://placehold.co/100x100/fecdd3/e11d48?text=Doce'">
+                            <div>
+                                <h4 class="font-bold text-gray-800 dark:text-white text-sm">${item.name}</h4>
+                                <p class="text-xs text-gray-450">R$ ${item.price.toFixed(2).replace('.', ',')} cada</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-gray-750 dark:text-gray-300 text-sm">x${item.qty}</span>
+                            <span class="font-extrabold text-gray-900 dark:text-white text-sm">R$ ${itemTotal.toFixed(2).replace('.', ',')}</span>
+                            <button onclick="removeItemFromCart(${item.id})" class="text-gray-400 hover:text-primary-600 p-1">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Se o carrinho estiver vazio
+            if (totalItems === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
+                        <span class="text-6xl text-gray-300">🛒</span>
+                        <p class="text-gray-500 font-semibold dark:text-gray-350">Seu carrinho está vazio!</p>
+                        <p class="text-xs text-gray-400 dark:text-gray-500">Adicione algumas gostosuras do menu para começar seu pedido.</p>
+                    </div>
+                `;
+            }
+
+            // Atualização de Badge de quantidade no Cabeçalho
+            const badge = document.getElementById('cart-badge');
+            if (totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            // Cálculos Finais de Descontos e Totais
+            document.getElementById('cart-subtotal').innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            
+            if (isDiscountApplied && subtotal > 0) {
+                const discount = subtotal * 0.30;
+                const totalWithDiscount = subtotal - discount;
+                
+                document.getElementById('cart-discount-badge').classList.remove('hidden');
+                document.getElementById('discount-val').innerText = `- R$ ${discount.toFixed(2).replace('.', ',')}`;
+                document.getElementById('final-total-row').classList.remove('hidden');
+                document.getElementById('cart-total-price').innerText = `R$ ${totalWithDiscount.toFixed(2).replace('.', ',')}`;
+            } else {
+                document.getElementById('cart-discount-badge').classList.add('hidden');
+                document.getElementById('final-total-row').classList.add('hidden');
+            }
+        }
+
+        // Remover Item Específico do Carrinho
+        function removeItemFromCart(id) {
+            delete cart[id];
+            updateProductUI(id);
+            updateCart();
+        }
+
+        // Limpar todo o carrinho
+        function clearCart() {
+            Object.keys(cart).forEach(id => {
+                delete cart[id];
+                updateProductUI(id);
+            });
+            updateCart();
+        }
+
+        // Alternar Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-2xl';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-2xl';
+            }
+        }
+
+        // Abrir/Fechar Carrinho Lateral
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const panel = document.getElementById('cart-panel');
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => {
+                    panel.classList.remove('translate-x-full');
+                }, 50);
+            } else {
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    sidebar.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // FINALIZAR PEDIDO VIA WHATSAPP (INTEGRAÇÃO COMPLETA)
+        function checkoutWhatsApp() {
+            const cartItems = Object.values(cart);
+            if (cartItems.length === 0) {
+                showFeedbackModal("Atenção", "Seu carrinho está vazio! Adicione algum doce ou salgado antes de finalizar.", "fa-exclamation-triangle", "text-amber-500");
+                return;
+            }
+
+            let clientName = chatbotName || "Cliente Doce Vida";
+            let message = `*Pedido - Doce Vida* 🧁🥟\n`;
+            message += `-----------------------------\n`;
+            message += `*Cliente:* ${clientName}\n`;
+            message += `-----------------------------\n`;
+            
+            let subtotal = 0;
+            cartItems.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                message += `• *${item.qty}x ${item.name}* - R$ ${itemTotal.toFixed(2).replace('.', ',')}\n`;
+            });
+            
+            message += `-----------------------------\n`;
+            if (isDiscountApplied) {
+                const discount = subtotal * 0.30;
+                const total = subtotal - discount;
+                message += `*Subtotal:* R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
+                message += `*Desconto (30% OFF):* - R$ ${discount.toFixed(2).replace('.', ',')}\n`;
+                message += `*TOTAL FINAL:* R$ ${total.toFixed(2).replace('.', ',')}\n`;
+            } else {
+                message += `*TOTAL FINAL:* R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
+            }
+            message += `-----------------------------\n`;
+            message += `Olá! Gostaria de confirmar e finalizar meu pedido acima. Obrigado!`;
+
+            const encodedText = encodeURIComponent(message);
+            const whatsappNumber = "5511999999999"; 
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+
+        // MODAL DE FEEDBACK PERSONALIZADO (Sem usar alerts invasivos do browser)
+        function showFeedbackModal(title, text, iconClass = "fa-circle-check", colorClass = "text-primary-600") {
+            const feedbackContainer = document.createElement('div');
+            feedbackContainer.className = "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs";
+            feedbackContainer.id = "feedback-modal";
+            feedbackContainer.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl transform scale-100 transition-transform">
+                    <div class="text-4xl ${colorClass}">
+                        <i class="fa-solid ${iconClass}"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">${title}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">${text}</p>
+                    <button onclick="document.getElementById('feedback-modal').remove()" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-2 rounded-xl transition-all">
+                        Ok, entendi
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(feedbackContainer);
+        }
+
+
+        // SISTEMA DE DETECÇÃO DE SAÍDA (EXIT INTENT MODAL)
+        document.addEventListener('mouseleave', (e) => {
+            // Deteta se o rato saiu pela parte superior da janela (indício de fechar ou mudar de aba)
+            if (e.clientY < 20 && !exitModalShown) {
+                openExitModal();
+            }
+        });
+
+        function openExitModal() {
+            exitModalShown = true;
+            const modal = document.getElementById('exit-modal');
+            const content = document.getElementById('exit-modal-content');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 50);
+        }
+
+        function closeExitModal() {
+            const modal = document.getElementById('exit-modal');
+            const content = document.getElementById('exit-modal-content');
+            
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        function applyExitDiscount() {
+            isDiscountApplied = true;
+            updateCart();
+            closeExitModal();
+            showFeedbackModal("Desconto Aplicado!", "Parabéns! 30% de desconto foi aplicado ao seu carrinho de compras.", "fa-percent", "text-emerald-500");
+            
+            setTimeout(() => {
+                toggleCart();
+            }, 600);
+        }
+
+
+        // SISTEMA DO CHATBOT INTERATIVO
+        let chatbotName = "";
+        let chatStep = 1; // 1: Pedir Nome, 2: Mostrar Opções, 3: Aguardar Ação
+        const chatWindow = document.getElementById('chat-window');
+        const chatBody = document.getElementById('chat-body');
+        const chatPulse = document.getElementById('chat-pulse');
+
+        function toggleChat() {
+            if (chatWindow.classList.contains('hidden')) {
+                chatWindow.classList.remove('hidden');
+                setTimeout(() => {
+                    chatWindow.classList.remove('scale-95');
+                    chatWindow.classList.add('scale-100');
+                }, 50);
+                chatPulse.classList.add('hidden');
+                
+                if (chatBody.children.length === 0) {
+                    initChatbot();
+                }
+            } else {
+                chatWindow.classList.remove('scale-100');
+                chatWindow.classList.add('scale-95');
+                setTimeout(() => {
+                    chatWindow.classList.add('hidden');
+                }, 200);
+            }
+        }
+
+        function initChatbot() {
+            chatStep = 1;
+            addChatMessage("assistant", "Olá seja bem-vindo 👋");
+            setTimeout(() => {
+                addChatMessage("assistant", "Qual o seu nome?");
+            }, 800);
+        }
+
+        function addChatMessage(sender, text) {
+            const bubble = document.createElement('div');
+            bubble.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            
+            const contentClass = sender === 'user' 
+                ? 'bg-primary-600 text-white rounded-tl-2xl rounded-tr-md rounded-bl-2xl rounded-br-2xl' 
+                : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-gray-700 rounded-tl-md rounded-tr-2xl rounded-bl-2xl rounded-br-2xl';
+
+            bubble.innerHTML = `
+                <div class="${contentClass} px-4 py-3 max-w-[80%] shadow-xs leading-relaxed">
+                    <p>${text}</p>
+                </div>
+            `;
+            chatBody.appendChild(bubble);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const inputElement = document.getElementById('chat-user-input');
+            const message = inputElement.value.trim();
+            if (!message) return;
+
+            addChatMessage("user", message);
+            inputElement.value = "";
+
+            processChatbotFlow(message);
+        }
+
+        function processChatbotFlow(message) {
+            // Etapa 1: Obter nome do cliente e saudar
+            if (chatStep === 1) {
+                chatbotName = message;
+                chatStep = 2;
+                setTimeout(() => {
+                    addChatMessage("assistant", `Olá *${chatbotName}*`);
+                    setTimeout(() => {
+                        sendMenuOptions();
+                    }, 800);
+                }, 600);
+            } 
+            // Etapa 2: Tratar escolhas do menu
+            else if (chatStep === 2) {
+                handleMenuChoice(message);
+            }
+            else {
+                setTimeout(() => {
+                    addChatMessage("assistant", "Por favor, selecione uma opção de 1 a 5 ou clique nos botões interativos.");
+                    setTimeout(() => {
+                        sendMenuOptions();
+                    }, 800);
+                }, 600);
+            }
+        }
+
+        function sendMenuOptions() {
+            chatStep = 2;
+            const optionsHtml = `
+                o que você deseja:<br><br>
+                <strong class="text-primary-600">1</strong> - Menu Produtos 🥐<br>
+                <strong class="text-primary-600">2</strong> - Fazer Pedido 🛒<br>
+                <strong class="text-primary-600">3</strong> - Enviar email 📧<br>
+                <strong class="text-primary-600">4</strong> - Falar com um humano 🙋<br>
+                <strong class="text-primary-600">5</strong> - Sair 👋
+            `;
+            addChatMessage("assistant", optionsHtml);
+            
+            // Botões de clique rápido adaptados para telemóveis / mobile
+            setTimeout(() => {
+                const buttonContainer = document.createElement('div');
+                buttonContainer.className = "space-y-1.5 pt-2 grid grid-cols-1 gap-2";
+                
+                const buttons = [
+                    { id: 1, text: "1 - Menu Produtos" },
+                    { id: 2, text: "2 - Fazer Pedido" },
+                    { id: 3, text: "3 - enviar email" },
+                    { id: 4, text: "4 - Falar com um humano" },
+                    { id: 5, text: "5 - Sair" }
+                ];
+
+                buttons.forEach(b => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-400 text-gray-700 dark:text-gray-300 px-3 py-2 rounded-lg text-xs font-semibold shadow-xs transition-colors focus:outline-none";
+                    btn.innerText = b.text;
+                    btn.onclick = () => {
+                        addChatMessage("user", b.text);
+                        handleMenuChoice(b.id.toString());
+                    };
+                    buttonContainer.appendChild(btn);
+                });
+                
+                chatBody.appendChild(buttonContainer);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 600);
+        }
+
+        function handleMenuChoice(choice) {
+            const cleanChoice = choice.trim().charAt(0);
+
+            if (cleanChoice === '1') {
+                setTimeout(() => {
+                    addChatMessage("assistant", "Excelente! Redirecionando para a secção do menu de produtos deliciosos...");
+                    window.location.hash = "#produtos";
+                }, 600);
+            } 
+            else if (cleanChoice === '2') {
+                setTimeout(() => {
+                    addChatMessage("assistant", "Abrindo o seu carrinho de compras para que possa finalizar e enviar o seu pedido direto via WhatsApp!");
+                    setTimeout(() => {
+                        toggleCart();
+                    }, 500);
+                }, 600);
+            } 
+            else if (cleanChoice === '3') {
+                setTimeout(() => {
+                    addChatMessage("assistant", "Você pode enviar-nos um e-mail diretamente para: <span class='font-bold text-primary-600'>contato@docevida.com.br</span>. Responderemos o mais breve possível!");
+                }, 600);
+            } 
+            else if (cleanChoice === '4') {
+                setTimeout(() => {
+                    addChatMessage("assistant", "Redirecionando para falar com o nosso atendimento especializado de suporte humano via WhatsApp!");
+                    setTimeout(() => {
+                        window.open("https://wa.me/5511999999999?text=Olá,%20gostaria%20de%20falar%20com%20um%20atendente.", "_blank");
+                    }, 500);
+                }, 600);
+            } 
+            else if (cleanChoice === '5') {
+                setTimeout(() => {
+                    addChatMessage("assistant", "Muito obrigado pela sua visita à Doce Vida! Se precisar de algo, estarei por aqui. Tenha um dia maravilhoso! ✨");
+                    setTimeout(() => {
+                        toggleChat();
+                    }, 1200);
+                }, 600);
+            } 
+            else {
+                setTimeout(() => {
+                    addChatMessage("assistant", "Opção inválida. Escolha um número de 1 a 5 ou utilize os botões rápidos.");
+                }, 600);
+            }
+        }
+
+        function openChatWithOption(optionId) {
+            if (chatWindow.classList.contains('hidden')) {
+                toggleChat();
+            }
+            setTimeout(() => {
+                if (chatbotName !== "") {
+                    handleMenuChoice(optionId.toString());
+                }
+            }, 600);
+        }
+
+        // Sistema de Inicialização e Mudança Dinâmica do Tema (Modo Claro / Modo Escuro)
+        function initTheme() {
+            const themeIcon = document.getElementById('theme-icon');
+            if (document.documentElement.classList.contains('dark')) {
+                themeIcon.className = 'fa-solid fa-sun text-2xl';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-2xl';
+            }
+        }
+
+        function toggleTheme() {
+            const themeIcon = document.getElementById('theme-icon');
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = 'fa-solid fa-moon text-2xl';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = 'fa-solid fa-sun text-2xl';
+            }
+        }
+
+        // Executores principais ao carregar o documento
+        window.onload = function() {
+            initTheme();
+            renderProducts();
+            updateCart();
+        };
+    </script>
+</body>
+</html>
